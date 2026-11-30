@@ -13,7 +13,7 @@ from module.device.connection import Connection
 from module.device.method.remove_warning import remove_screenshot_warning
 from module.device.method.utils import (ImageTruncated, PackageNotInstalled, RETRY_TRIES, handle_adb_error,
                                         handle_unknown_host_service, retry_sleep)
-from module.exception import RequestHumanTakeover, ScriptError
+from module.exception import RequestHumanTakeover, ScriptError, EmulatorNotRunningError
 from module.logger import logger
 
 
@@ -63,6 +63,24 @@ def retry(func):
 
                 def init():
                     pass
+            except AdbError as e:
+                logger.exception(e)
+                import sys
+                if sys.platform == 'win32':
+                    from module.device.platform.platform_windows import PlatformWindows
+                    PlatformWindows(self.config.config_name).emulator_start()
+
+                    def init():
+                        pass
+            except EmulatorNotRunningError as e:
+                logger.exception(e)
+                import sys
+                if sys.platform == 'win32':
+                    from module.device.platform.platform_windows import PlatformWindows
+                    PlatformWindows(self.config.config_name).emulator_start()
+
+                    def init():
+                        pass
             # Unknown
             except Exception as e:
                 logger.exception(e)

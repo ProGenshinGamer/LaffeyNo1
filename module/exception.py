@@ -67,5 +67,9 @@ class RequestHumanTakeover(Exception):
     pass
 
 
+class AutoSearchSetError(Exception):
+    pass
+
+
 class HardNotSatisfied(RequestHumanTakeover):
     pass

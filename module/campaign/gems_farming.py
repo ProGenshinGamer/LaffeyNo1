@@ -208,7 +208,6 @@ class GemsFarming(CampaignRun, Dock):
     @Config.when(Campaign_Mode='normal')
     def ui_goto_fleet(self):
         self.ui_ensure(page_fleet)
-        
         # ui_ensure_index, set fleet
         letter = FLEET_INDEX
         next_button = FLEET_NEXT
@@ -292,8 +291,12 @@ class GemsFarming(CampaignRun, Dock):
                           check_button=FLEET_DETAIL_CHECK, skip_first_screenshot=True)
             self.ship_info_enter(enter_button, long_click=False)
         else:
-            self.ship_info_enter(click_button=click_button, check_button=DOCK_CHECK, 
-                                 long_click=False, skip_first_screenshot=False)
+            self.ship_info_enter(
+                click_button=click_button,
+                check_button=DOCK_CHECK,
+                long_click=False,
+                skip_first_screenshot=False,
+            )
 
     def ui_leave_ship(self, check_button=None):
         if check_button is None:
@@ -396,8 +399,14 @@ class GemsFarming(CampaignRun, Dock):
             logger.info('No flagship to unmount, skip unmounting.')
         else:
             self.ui_enter_ship(unmount_button, long_click=False)
-            self.ui_click(DOCK_UNMOUNT, check_button=FLEET_PREPARATION, appear_button=DOCK_CHECK, 
-                          additional=self.ensure_no_info_bar, confirm_wait=1, retry_wait=5)
+            self.ui_click(
+                DOCK_UNMOUNT,
+                check_button=FLEET_PREPARATION,
+                appear_button=DOCK_CHECK,
+                additional=self.ensure_no_info_bar,
+                confirm_wait=1,
+                retry_wait=5,
+            )
 
         self.ui_enter_ship(mount_button, long_click=False)
         candidate = self.get_common_rarity_cv(max_level=31, min_emotion=self.min_emotion)
@@ -505,7 +514,12 @@ class GemsFarming(CampaignRun, Dock):
 
         logger.hr('FINDING VANGUARD')
         templates = self.get_dd_templates()
-        scanner = ShipScanner(level=(self.max_level, self.max_level), emotion=(min_emotion, 150), fleet=[0, self.fleet_to_attack_index], status='free')
+        min_level = self.max_level
+        from module.gg_handler.gg_data import GGData
+        _ggdata = GGData(self.config).get_data()
+        if (_ggdata['gg_enable'] and _ggdata['gg_auto']) and self.config.GemsFarming_ALLowLowVanguardLevel:
+            min_level = 2
+        scanner = ShipScanner(level=(min_level, self.max_level), emotion=(min_emotion, 150), fleet=[0, self.fleet_to_attack_index], status='free')
         scanner.disable('rarity')
 
         candidates = self.find_candidates(templates, scanner, output=True)
@@ -545,8 +559,14 @@ class GemsFarming(CampaignRun, Dock):
             logger.info('No vanguard to unmount, skip unmounting.')
         else:
             self.ui_enter_ship(unmount_button, long_click=False)
-            self.ui_click(DOCK_UNMOUNT, check_button=FLEET_PREPARATION, appear_button=DOCK_CHECK, 
-                          additional=self.ensure_no_info_bar, confirm_wait=1, retry_wait=5)
+            self.ui_click(
+                DOCK_UNMOUNT,
+                check_button=FLEET_PREPARATION,
+                appear_button=DOCK_CHECK,
+                additional=self.ensure_no_info_bar,
+                confirm_wait=1,
+                retry_wait=5,
+            )
 
         self.ui_enter_ship(mount_button, long_click=False)
         candidate = self.get_common_rarity_dd(min_emotion=self.min_emotion)

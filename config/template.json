@@ -1,4 +1,72 @@
 {
+  "Dashboard": {
+    "Oil": {
+      "Value": 0,
+      "Limit": 0,
+      "Color": "^000000",
+      "Record": "2020-01-01 00:00:00"
+    },
+    "Coin": {
+      "Value": 0,
+      "Limit": 0,
+      "Color": "^FFAA33",
+      "Record": "2020-01-01 00:00:00"
+    },
+    "Gem": {
+      "Value": 0,
+      "Color": "^FF3333",
+      "Record": "2020-01-01 00:00:00"
+    },
+    "Pt": {
+      "Value": 0,
+      "Color": "^00BFFF",
+      "Record": "2020-01-01 00:00:00"
+    },
+    "Cube": {
+      "Value": 0,
+      "Color": "^33FFFF",
+      "Record": "2020-01-01 00:00:00"
+    },
+    "ActionPoint": {
+      "Value": 0,
+      "Total": 0,
+      "Color": "^0000FF",
+      "Record": "2020-01-01 00:00:00"
+    },
+    "YellowCoin": {
+      "Value": 0,
+      "Color": "^FF8800",
+      "Record": "2020-01-01 00:00:00"
+    },
+    "PurpleCoin": {
+      "Value": 0,
+      "Color": "^7700BB",
+      "Record": "2020-01-01 00:00:00"
+    },
+    "Core": {
+      "Value": 0,
+      "Color": "^AAAAAA",
+      "Record": "2020-01-01 00:00:00"
+    },
+    "Medal": {
+      "Value": 0,
+      "Color": "^FFDD00",
+      "Record": "2020-01-01 00:00:00"
+    },
+    "Merit": {
+      "Value": 0,
+      "Color": "^FFFF00",
+      "Record": "2020-01-01 00:00:00"
+    },
+    "GuildCoin": {
+      "Value": 0,
+      "Color": "^AAAAAA",
+      "Record": "2020-01-01 00:00:00"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
   "Alas": {
     "Emulator": {
       "Serial": "auto",
@@ -72,6 +140,11 @@
       "SuccessInterval": 0,
       "FailureInterval": 0,
       "ServerUpdate": "00:00"
+    },
+    "AutoRestart": {
+      "Enabled": false,
+      "AttemptsToRestart": 114514,
+      "NotifyWhenAutoRestart": false
     },
     "Storage": {
       "Storage": {}
@@ -313,6 +386,8 @@
       "CommonCV": "any",
       "ChangeVanguard": "ship",
       "CommonDD": "any",
+      "ALLowLowVanguardLevel": true,
+      "StopIFAutoNotEnsured": true,
       "CommissionLimit": true
     },
     "EquipmentCode": {
@@ -591,7 +666,8 @@
       "ServerUpdate": "00:00"
     },
     "Hospital": {
-      "UseRecommendFleet": true
+      "UseRecommendFleet": true,
+      "mapName": "0-T1"
     },
     "StopCondition": {
       "OilLimit": 1000,
@@ -1476,6 +1552,7 @@
       "ServerUpdate": "00:00, 12:00, 18:00"
     },
     "Exercise": {
+      "DelayUntilHoursBeforeNextUpdate": 12,
       "OpponentChooseMode": "max_exp",
       "OpponentTrial": 1,
       "ExerciseStrategy": "aggressive",
@@ -1725,6 +1802,7 @@
     },
     "OpsiFleet": {
       "Fleet": 1,
+      "FleetMode": "combat_auto",
       "Submarine": false
     },
     "Storage": {
@@ -1779,6 +1857,7 @@
     },
     "OpsiFleet": {
       "Fleet": 1,
+      "FleetMode": "combat_auto",
       "Submarine": false
     },
     "Storage": {
@@ -1799,6 +1878,7 @@
     },
     "OpsiFleet": {
       "Fleet": 1,
+      "FleetMode": "combat_auto",
       "Submarine": false
     },
     "Storage": {
@@ -1835,6 +1915,7 @@
     },
     "OpsiFleet": {
       "Fleet": 1,
+      "FleetMode": "combat_auto",
       "Submarine": false
     },
     "Storage": {
@@ -1855,6 +1936,11 @@
     },
     "OpsiFleetFilter": {
       "Filter": "Fleet-4 > CallSubmarine > Fleet-2 > Fleet-3 > Fleet-1"
+    },
+    "OpsiFleet": {
+      "Fleet": 1,
+      "FleetMode": "combat_auto",
+      "Submarine": true
     },
     "Storage": {
       "Storage": {}
@@ -1897,6 +1983,7 @@
     },
     "OpsiFleet": {
       "Fleet": 1,
+      "FleetMode": "combat_auto",
       "Submarine": false
     },
     "Storage": {
@@ -1917,6 +2004,7 @@
     },
     "OpsiFleet": {
       "Fleet": 1,
+      "FleetMode": "combat_auto",
       "Submarine": false
     },
     "Storage": {
@@ -2110,6 +2198,23 @@
   "GameManager": {
     "GameManager": {
       "AutoRestart": true
+    },
+    "GGHandler": {
+      "Enabled": false,
+      "GGMethod": "u2",
+      "RestartATX": false,
+      "GGPackageName": "com.",
+      "AutoRestartGG": false,
+      "RestartEverytime": true,
+      "RepushLua": true,
+      "GGMultiplyingFactor": 200,
+      "Timeout": 120,
+      "DisabledTask": "disable_all_dangerous_task"
+    },
+    "PowerLimit": {
+      "Exercise": 18500,
+      "Raid": 18500,
+      "Ash": 18500
     },
     "Storage": {
       "Storage": {}

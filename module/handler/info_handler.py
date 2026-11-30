@@ -184,6 +184,7 @@ class InfoHandler(ModuleBase):
 
         return appear
 
+
     def handle_combat_low_emotion(self):
         if not self.emotion.is_ignore:
             return False
